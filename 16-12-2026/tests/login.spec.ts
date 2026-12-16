@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/login.page';
 
 test('logs in with credentials from .env', async ({ page }) => {
   const username = process.env.LOGIN_USERNAME;
@@ -8,11 +9,10 @@ test('logs in with credentials from .env', async ({ page }) => {
     throw new Error('Set LOGIN_USERNAME and LOGIN_PASSWORD in .env before running this test.');
   }
 
-  await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
-  await page.locator('#username').fill(username);
-  await page.locator('#password').fill(password);
-  await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Sign In' }).click();
+  const loginPage = new LoginPage(page);
+
+  await loginPage.goto();
+  await loginPage.login(username, password);
 
   await expect(page).toHaveURL(/\/angularpractice\/shop\/?$/);
 });
