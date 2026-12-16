@@ -14,7 +14,7 @@ export default defineConfig({
   use: {
     browserName: 'chromium',
     launchOptions: {
-      headless: false,
+      headless: true,
     },
     trace: 'on',
     screenshot: 'on',
