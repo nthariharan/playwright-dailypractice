@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { LoginPage } from '../pageobjects/LoginPage.js';
 import { ShopPage } from '../pageobjects/ShopPage.js';
 
-test('logs in and opens the shop page', async ({ page }) => {
+test('logs in to the practice shop', async ({ page }) => {
   const { LOGIN_USERNAME, LOGIN_PASSWORD } = process.env;
   if (!LOGIN_USERNAME || !LOGIN_PASSWORD)
     throw new Error('Set LOGIN_USERNAME and LOGIN_PASSWORD in the local .env file.');

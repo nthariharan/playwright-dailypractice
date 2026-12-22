@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:login": "playwright test tests/normalLogin.spec.js",
+    "test:child-window": "playwright test tests/childWindow.spec.js",
+    "test:shop": "playwright test tests/shop/shopLogin.spec.js"
+  },
   "keywords": [],
   "type": "module",
   "devDependencies": {
