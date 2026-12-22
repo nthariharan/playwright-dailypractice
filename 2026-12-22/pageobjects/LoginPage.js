@@ -1,6 +1,9 @@
+import { ResumeMaterialPage } from './ResumeMaterialPage.js';
+
 export class LoginPage {
   constructor(page) {
     this.page = page;
+    this.resumeMaterialLink = page.locator('a.blinkingText').filter({ hasText: /resume.*material/i });
     this.usernameInput = page.getByLabel('Username:');
     this.passwordInput = page.getByLabel('Password:');
     this.userRole = page.getByRole('radio', { name: 'User' });
@@ -20,5 +23,14 @@ export class LoginPage {
     await this.userConfirmationButton.click();
     await this.termsCheckbox.check();
     await this.signInButton.click();
+  }
+
+  async openResumeMaterialPage() {
+    const [popup] = await Promise.all([
+      this.page.waitForEvent('popup'),
+      this.resumeMaterialLink.click(),
+    ]);
+    await popup.waitForURL(/documents-request/);
+    return new ResumeMaterialPage(popup);
   }
 }
