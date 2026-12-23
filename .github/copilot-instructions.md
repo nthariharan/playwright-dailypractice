@@ -34,3 +34,15 @@
 - Generate tests only for requested scenarios.
 - Run only relevant tests for validation.
 - Wherever possible implement page object methods.
+
+## PR Merge Workflow
+
+1. Inspect the current Git status.
+2. Review incoming changes.
+3. Identify conflicts.
+4. Explain the proposed resolution.
+5. Resolve conflicts while preserving intended behviour.
+6. Run tests.
+7. Commit to the same branch in remote and then perform a PR merge.
+8. Post merging, pull the latest set of code from the remote to local. So, local is still upd to date.
+9. Perform cleanup by removing merged branches both in local and Github repo.
