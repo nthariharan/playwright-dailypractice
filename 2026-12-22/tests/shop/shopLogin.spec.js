@@ -21,7 +21,7 @@ for (const { productName, shippingCountry, cvv, cardholderName } of products) {
     const expectedPrice = await po.homePage.addProductToCartAndGetPrice(productName);
     await po.cartPage.open();
     await po.cartPage.proceedToCheckout(productName);
-    await po.checkoutPage.completeOrder({
+    await po.paymentPage.completeOrder({
       cvv,
       cardholderName,
       countryName: shippingCountry,
