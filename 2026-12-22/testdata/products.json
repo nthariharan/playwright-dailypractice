@@ -1,7 +1,22 @@
 {
   "products": [
-    "ADIDAS ORIGINAL",
-    "ZARA COAT 3",
-    "iphone 13 pro"
+    {
+      "productName": "ADIDAS ORIGINAL",
+      "shippingCountry": "India",
+      "cvv": "123",
+      "cardholderName": "Automation Test"
+    },
+    {
+      "productName": "ZARA COAT 3",
+      "shippingCountry": "India",
+      "cvv": "123",
+      "cardholderName": "Automation Test"
+    },
+    {
+      "productName": "iphone 13 pro",
+      "shippingCountry": "India",
+      "cvv": "123",
+      "cardholderName": "Automation Test"
+    }
   ]
 }
