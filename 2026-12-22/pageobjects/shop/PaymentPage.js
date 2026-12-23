@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 
-export class CheckoutPage {
+export class PaymentPage {
   constructor(page) {
     this.page = page;
     this.cvvInput = page.locator('.field').filter({ hasText: 'CVV Code ?' }).getByRole('textbox');

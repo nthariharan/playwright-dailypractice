@@ -1,5 +1,5 @@
 import { CartPage } from './CartPage.js';
-import { CheckoutPage } from './CheckoutPage.js';
+import { PaymentPage } from './PaymentPage.js';
 import { HomePage } from './HomePage.js';
 import { OrderConfirmationPage } from './OrderConfirmationPage.js';
 import { OrderDetailsPage } from './OrderDetailsPage.js';
@@ -15,7 +15,7 @@ export class PageObjectManager {
     this.orderDetailsPage = new OrderDetailsPage(page);
     this.ordersPage = new OrdersPage(page);
     this.cartPage = new CartPage(page);
-    this.checkoutPage = new CheckoutPage(page);
+    this.paymentPage = new PaymentPage(page);
     this.signOutPage = new SignOutPage(page);
   }
 }
