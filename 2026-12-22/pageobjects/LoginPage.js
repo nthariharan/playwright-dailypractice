@@ -3,13 +3,13 @@ import { ResumeMaterialPage } from './ResumeMaterialPage.js';
 export class LoginPage {
   constructor(page) {
     this.page = page;
-    this.resumeMaterialLink = page.locator('a.blinkingText').filter({ hasText: /resume.*material/i });
-    this.usernameInput = page.getByLabel('Username:');
-    this.passwordInput = page.getByLabel('Password:');
+    this.resumeMaterialLink = page.getByRole('link', { name: /resume.*material/i });
+    this.usernameInput = page.getByLabel('Username:', { exact: true });
+    this.passwordInput = page.getByLabel('Password:', { exact: true });
     this.userRole = page.getByRole('radio', { name: 'User' });
-    this.termsCheckbox = page.getByLabel('I Agree to the terms and conditions');
-    this.signInButton = page.getByRole('button', { name: 'Sign In' });
-    this.userConfirmationButton = page.getByRole('button', { name: 'Okay' });
+    this.termsCheckbox = page.getByLabel('I Agree to the terms and conditions', { exact: true });
+    this.signInButton = page.getByRole('button', { name: 'Sign In', exact: true });
+    this.userConfirmationButton = page.getByRole('button', { name: 'Okay', exact: true });
   }
 
   async goto() {
